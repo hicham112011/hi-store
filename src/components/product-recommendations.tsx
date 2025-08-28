@@ -32,7 +32,7 @@ export function ProductRecommendations({ product }: { product: Product }) {
 
   return (
     <section>
-      <h2 className="text-3xl font-headline font-bold mb-6 text-foreground/90">You Might Also Like</h2>
+      <h2 className="text-3xl font-headline font-bold mb-6 text-foreground/90">قد يعجبك ايضا</h2>
       
       {loading && (
          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -45,9 +45,9 @@ export function ProductRecommendations({ product }: { product: Product }) {
       {error && !loading && (
         <Alert variant="destructive">
             <PackageX className="h-4 w-4" />
-            <AlertTitle>Error</AlertTitle>
+            <AlertTitle>خطأ</AlertTitle>
             <AlertDescription>
-                Could not load recommendations at this time. Please try again later.
+                تعذر تحميل التوصيات في هذا الوقت. يرجى المحاولة مرة أخرى في وقت لاحق.
             </AlertDescription>
         </Alert>
       )}

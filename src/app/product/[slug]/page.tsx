@@ -27,7 +27,7 @@ export default function ProductPage({ params }: ProductPageProps) {
     notFound();
   }
   
-  const whatsappMessage = encodeURIComponent(`Hello! I'm interested in the product: ${product.name}`);
+  const whatsappMessage = encodeURIComponent(`مرحباً! أنا مهتم بالمنتج: ${product.name}`);
   // Replace with a real phone number
   const whatsappLink = `https://wa.me/1234567890?text=${whatsappMessage}`;
 
@@ -71,11 +71,11 @@ export default function ProductPage({ params }: ProductPageProps) {
               <div className="text-lg font-body text-foreground/80 leading-relaxed space-y-4">
                 <p>{product.description}</p>
               </div>
-              <p className="text-sm text-muted-foreground">Category: {product.category}</p>
+              <p className="text-sm text-muted-foreground">الفئة: {product.category}</p>
               <Button asChild size="lg" className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-accent/90 transition-colors">
                 <Link href={whatsappLink} target="_blank">
-                  <WhatsAppIcon className="w-5 h-5 mr-2 fill-current" />
-                  Contact on WhatsApp
+                  <WhatsAppIcon className="w-5 h-5 ml-2 fill-current" />
+                  تواصل عبر واتساب
                 </Link>
               </Button>
             </div>

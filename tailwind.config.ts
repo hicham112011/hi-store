@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ["'Alegreya'", 'serif'],
-        headline: ["'Belleza'", 'sans-serif'],
+        body: ["'Tajawal'", 'sans-serif'],
+        headline: ["'Cairo'", 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
