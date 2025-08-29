@@ -2,7 +2,7 @@ import { Header } from "@/components/header";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import Link from "next/link";
-import { Mail, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 
 export default function ContactPage() {
   const whatsappMessage = encodeURIComponent("مرحباً! أود الاستفسار بخصوص...");
@@ -35,7 +35,7 @@ export default function ContactPage() {
                 
                 <div className="flex items-center text-gray-700">
                     <Phone className="w-5 h-5 ml-2 text-green-500"/>
-                    <span>+212 671 22 77 32</span>
+                    <span>+212 671-227732</span>
                 </div>
             </div>
             
