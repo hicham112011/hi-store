@@ -27,7 +27,7 @@ export default function ProductPage({ params }: ProductPageProps) {
     notFound();
   }
   
-  const whatsappMessage = encodeURIComponent(`مرحباً! أود طلب المنتج: ${product.name}`);
+  const whatsappMessage = encodeURIComponent(`Hello! I'm interested in the product: ${product.name}`);
   // Replace with a real phone number
   const whatsappLink = `https://wa.me/1234567890?text=${whatsappMessage}`;
 
@@ -42,7 +42,7 @@ export default function ProductPage({ params }: ProductPageProps) {
               <CarouselContent>
                 {product.images.map((src, index) => (
                   <CarouselItem key={index}>
-                    <div className="aspect-[3/4] overflow-hidden rounded-lg bg-card">
+                    <div className="aspect-[3/4] overflow-hidden rounded-lg bg-white shadow-lg border">
                       <Image
                         src={src}
                         alt={`${product.name} - image ${index + 1}`}
@@ -71,11 +71,11 @@ export default function ProductPage({ params }: ProductPageProps) {
               <div className="text-lg font-body text-foreground/80 leading-relaxed space-y-4">
                 <p>{product.description}</p>
               </div>
-              <p className="text-sm text-muted-foreground">الفئة: {product.category}</p>
+              <p className="text-sm text-muted-foreground">Category: {product.category}</p>
               <Button asChild size="lg" className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-accent/90 transition-colors">
                 <Link href={whatsappLink} target="_blank">
-                  <WhatsAppIcon className="w-5 h-5 ml-2 fill-current" />
-                  الطلب عبر الواتس اب
+                  <WhatsAppIcon className="w-5 h-5 mr-2 fill-current" />
+                  Order on WhatsApp
                 </Link>
               </Button>
             </div>
