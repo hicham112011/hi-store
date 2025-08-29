@@ -1,5 +1,6 @@
-import { ShoppingCart } from "lucide-react";
 import Link from "next/link";
+import { Phone, ShoppingCart } from "lucide-react";
+import { Button } from "./ui/button";
 
 export function Header() {
   return (
@@ -10,9 +11,12 @@ export function Header() {
             HI-STORE
           </span>
         </Link>
-        <div className="flex items-center gap-4">
-          <ShoppingCart className="h-6 w-6 text-foreground/80" />
-        </div>
+        <nav className="flex items-center gap-6">
+           <Link href="/contact" className="text-base font-medium text-gray-600 hover:text-gray-900 transition-colors">
+              اتصل بنا
+           </Link>
+          <ShoppingCart className="h-6 w-6 text-gray-500" />
+        </nav>
       </div>
     </header>
   );

@@ -27,13 +27,12 @@ export default function ProductPage({ params }: ProductPageProps) {
     notFound();
   }
   
-  const whatsappMessage = encodeURIComponent(`Hello! I'm interested in the product: ${product.name}`);
-  // Replace with a real phone number
-  const whatsappLink = `https://wa.me/1234567890?text=${whatsappMessage}`;
+  const whatsappMessage = encodeURIComponent(`مرحباً! أنا مهتم بالمنتج: ${product.name}`);
+  const whatsappLink = `https://wa.me/212671227732?text=${whatsappMessage}`;
 
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-white">
       <Header />
       <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-in fade-in duration-500">
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
@@ -42,7 +41,7 @@ export default function ProductPage({ params }: ProductPageProps) {
               <CarouselContent>
                 {product.images.map((src, index) => (
                   <CarouselItem key={index}>
-                    <div className="aspect-[3/4] overflow-hidden rounded-lg bg-white shadow-lg border">
+                    <div className="aspect-[3/4] overflow-hidden rounded-lg bg-gray-100 shadow-md border">
                       <Image
                         src={src}
                         alt={`${product.name} - image ${index + 1}`}
@@ -60,22 +59,22 @@ export default function ProductPage({ params }: ProductPageProps) {
             </Carousel>
           </div>
 
-          <div className="md:col-span-1 flex flex-col">
+          <div className="md:col-span-1 flex flex-col pt-4">
             <div className="space-y-4">
-              <h1 className="text-4xl lg:text-5xl font-bold font-headline text-foreground">
+              <h1 className="text-4xl lg:text-5xl font-bold font-headline text-gray-900">
                 {product.name}
               </h1>
-              <p className="text-3xl font-light text-foreground/90">
-                ${product.price.toFixed(2)}
+              <p className="text-3xl font-light text-gray-800">
+                {product.price.toFixed(2)} درهم
               </p>
-              <div className="text-lg font-body text-foreground/80 leading-relaxed space-y-4">
+              <div className="text-lg font-body text-gray-700 leading-relaxed space-y-4">
                 <p>{product.description}</p>
               </div>
-              <p className="text-sm text-muted-foreground">Category: {product.category}</p>
-              <Button asChild size="lg" className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-accent/90 transition-colors">
+              <p className="text-sm text-gray-500">الفئة: {product.category}</p>
+              <Button asChild size="lg" className="w-full sm:w-auto bg-green-500 text-white hover:bg-green-600 transition-colors shadow-lg">
                 <Link href={whatsappLink} target="_blank">
-                  <WhatsAppIcon className="w-5 h-5 mr-2 fill-current" />
-                  Order on WhatsApp
+                  <WhatsAppIcon className="w-5 h-5 ml-2 fill-current" />
+                  اطلب عبر الواتساب
                 </Link>
               </Button>
             </div>

@@ -40,22 +40,22 @@ const prompt = ai.definePrompt({
   name: 'productRecommendationsPrompt',
   input: {schema: GetProductRecommendationsInputSchema},
   output: {schema: GetProductRecommendationsOutputSchema},
-  prompt: `You are a helpful AI assistant that provides product recommendations based on the product a user is currently viewing.
+  prompt: `أنت مساعد ذكاء اصطناعي مفيد يقدم توصيات بالمنتجات بناءً على المنتج الذي يشاهده المستخدم حاليًا.
 
-  Given the following product information, provide a list of 3 recommended products that are similar or related to the product.
-  Explain why each product is recommended.
+  بالنظر إلى معلومات المنتج التالية، قدم قائمة من 3 منتجات موصى بها تكون مشابهة أو مرتبطة بالمنتج.
+  اشرح سبب التوصية بكل منتج. يجب أن تكون جميع الردود باللغة العربية.
 
-  Product Name: {{{productName}}}
-  Description: {{{productDescription}}}
-  Category: {{{productCategory}}}
-  Price: {{{productPrice}}}
+  اسم المنتج: {{{productName}}}
+  الوصف: {{{productDescription}}}
+  الفئة: {{{productCategory}}}
+  السعر: {{{productPrice}}}
 
-  Format your response as a JSON object with a 'recommendations' array. Each object in the array should have the following keys:
-  - name: The name of the recommended product.
-  - description: A brief description of the recommended product.
-  - category: The category of the recommended product.
-  - price: The price of the recommended product.
-  - reason: The reason why this product is recommended.
+  نسق ردك ككائن JSON مع مصفوفة "recommendations". يجب أن يحتوي كل كائن في المصفوفة على المفاتيح التالية:
+  - name: اسم المنتج الموصى به.
+  - description: وصف موجز للمنتج الموصى به.
+  - category: فئة المنتج الموصى به.
+  - price: سعر المنتج الموصى به.
+  - reason: سبب التوصية بهذا المنتج.
   `,
 });
 

@@ -9,7 +9,7 @@ import type { Product } from "@/lib/types";
 export function ProductCard({ product }: ProductCardProps) {
   return (
     <Link href={`/product/${product.slug}`} className="group">
-      <Card className="h-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-lg border-border/60">
+      <Card className="h-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 rounded-lg border-gray-200/80">
         <div className="aspect-[3/4] overflow-hidden">
           <Image
             src={product.images[0]}
@@ -20,10 +20,10 @@ export function ProductCard({ product }: ProductCardProps) {
             data-ai-hint="product image"
           />
         </div>
-        <CardContent className="p-4 bg-card">
-          <h3 className="text-lg font-headline font-semibold text-foreground mb-1 truncate">{product.name}</h3>
-          <p className="text-base text-muted-foreground font-medium">
-            ${product.price.toFixed(2)}
+        <CardContent className="p-4 bg-white">
+          <h3 className="text-lg font-headline font-semibold text-gray-800 mb-1 truncate">{product.name}</h3>
+          <p className="text-base text-gray-600 font-medium">
+            {product.price.toFixed(2)} درهم
           </p>
         </CardContent>
       </Card>

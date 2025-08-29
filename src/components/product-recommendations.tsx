@@ -32,36 +32,36 @@ export function ProductRecommendations({ product }: { product: Product }) {
 
   return (
     <section>
-      <h2 className="text-3xl font-headline font-bold mb-6 text-foreground/90">You might also like</h2>
+      <h2 className="text-3xl font-headline font-bold mb-6 text-gray-800">قد يعجبك أيضاً</h2>
       
       {loading && (
          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Skeleton className="h-40 rounded-lg" />
-            <Skeleton className="h-40 rounded-lg" />
-            <Skeleton className="h-40 rounded-lg" />
+            <Skeleton className="h-40 rounded-lg bg-gray-200" />
+            <Skeleton className="h-40 rounded-lg bg-gray-200" />
+            <Skeleton className="h-40 rounded-lg bg-gray-200" />
          </div>
       )}
 
       {error && !loading && (
         <Alert variant="destructive">
             <PackageX className="h-4 w-4" />
-            <AlertTitle>Error</AlertTitle>
+            <AlertTitle>خطأ</AlertTitle>
             <AlertDescription>
-                Could not load recommendations at this time. Please try again later.
+                تعذر تحميل التوصيات في هذا الوقت. يرجى المحاولة مرة أخرى في وقت لاحق.
             </AlertDescription>
         </Alert>
       )}
 
       {!loading && !error && recs && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {recs.recommendations.map((rec) => (
-            <Card key={rec.name} className="flex flex-col bg-card hover:shadow-lg transition-shadow">
+            <Card key={rec.name} className="flex flex-col bg-white hover:shadow-lg transition-shadow rounded-lg border-gray-200/80">
               <CardHeader>
-                <CardTitle className="font-headline">{rec.name}</CardTitle>
-                <CardDescription className="text-base text-muted-foreground">${rec.price.toFixed(2)}</CardDescription>
+                <CardTitle className="font-headline text-gray-800">{rec.name}</CardTitle>
+                <CardDescription className="text-base text-gray-600">{rec.price.toFixed(2)} درهم</CardDescription>
               </CardHeader>
               <CardContent className="flex-grow">
-                <p className="text-sm font-body text-foreground/80">{rec.reason}</p>
+                <p className="text-sm font-body text-gray-700">{rec.reason}</p>
               </CardContent>
             </Card>
           ))}
